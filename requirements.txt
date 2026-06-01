@@ -1,0 +1,17 @@
+# Plain-pip install, for when you don't have uv:
+#
+#     python3 -m venv .venv
+#     source .venv/bin/activate
+#     python -m pip install -U pip
+#     pip install -r requirements.txt
+#     python -m chessmcp --port 8765
+#
+# `pip install -e .` is NOT required — `python -m chessmcp` runs the server
+# straight from this checkout once these dependencies are installed.
+
+mcp[cli]>=1.27.1
+chess>=1.11
+
+# macOS Accessibility bindings used by chessmcp/macos_ax.py.
+pyobjc-framework-applicationservices>=12.1
+pyobjc-framework-cocoa>=12.1

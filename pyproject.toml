@@ -1,0 +1,29 @@
+[project]
+name = "chess-mcp"
+version = "0.1.0"
+description = "MCP server that lets LLMs play chess in the macOS Chess app via the Accessibility API."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp[cli]>=1.27.1",
+    "chess>=1.11",
+    # macOS Accessibility bindings used by chessmcp/macos_ax.py.
+    "pyobjc-framework-applicationservices>=12.1",
+    "pyobjc-framework-cocoa>=12.1",
+]
+
+[project.scripts]
+chess-mcp = "chessmcp.server:main"
+
+[project.optional-dependencies]
+# For spoken narration (server --narrate). onnxruntime + numpy come transitively.
+tts = ["kokoro-onnx>=0.4.9", "soundfile>=0.12"]
+# Test deps, as a plain extra so any pip can install them: pip install -e '.[dev]'
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["chessmcp"]
